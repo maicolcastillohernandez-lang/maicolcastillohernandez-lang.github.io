@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campaña Personería</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f4f4f4;
+    text-align: center;
+}
+
+header {
+    background-color: #004aad;
+    color: white;
+    padding: 20px;
+}
+
+section {
+    padding: 40px 20px;
+}
+
+.propuestas, .frases {
+    background-color: white;
+    margin: 20px auto;
+    max-width: 800px;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.opiniones {
+    background-color: #e9f0ff;
+}
+
+button {
+    padding: 10px 20px;
+    background-color: #004aad;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+textarea {
+    width: 80%;
+    height: 80px;
+    margin: 10px 0;
+}
+
+.opinion-item {
+    background: white;
+    margin: 10px auto;
+    padding: 10px;
+    max-width: 600px;
+    border-radius: 8px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>#01 Bolivar Personero</h1>
+<p>Candidato a Personero 2026</p>
+</header>
+
+<section class="propuestas">
+<h2>📌 Propuestas</h2>
+<ul>
+<li>Por darse</li>
+<li>Por darse</li>
+<li>Por darse</li>
+</ul>
+</section>
+
+<section class="frases">
+<h2>💬 Frases</h2>
+<p>"Por darse"</p>
+<p>"Por darse"</p>
+<p>"Por darse"</p>
+</section>
+
+<section class="opiniones">
+<h2>📝 Opinión Anónima</h2>
+
+<textarea id="comentario" placeholder="Escribe tu opinión aquí..."></textarea><br>
+<button onclick="agregarOpinion()">Enviar</button>
+
+<div id="listaOpiniones"></div>
+
+</section>
+
+<script>
+function agregarOpinion() {
+    let texto = document.getElementById("comentario").value;
+
+    if (texto.trim() === "") {
+        alert("Escribe algo primero");
+        return;
+    }
+
+    let div = document.createElement("div");
+    div.className = "opinion-item";
+    div.textContent = "Opinión anónima: " + texto;
+
+    document.getElementById("listaOpiniones").appendChild(div);
+
+    document.getElementById("comentario").value = "";
+}
+</script>
+
+</body>
+</html>
